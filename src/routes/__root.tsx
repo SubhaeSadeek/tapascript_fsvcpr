@@ -11,9 +11,18 @@ function RootComponent() {
 			{/* header static component */}
 			<header className="flex justify-between p-4 bg-slate-800">
 				<h1 className="">TAPASCRIPT | Prod-Ready Architechture</h1>
-				<nav className="flex justify-between w-32">
-					<Link className="[&.active]:font-bold" to="/">
+				<nav className="flex justify-between w-auto">
+					<Link className="[&.active]:font-bold mr-8" to="/">
 						Home
+					</Link>
+					<Link
+						className="[&.active]:font-bold mr-8"
+						to="/components-playground"
+					>
+						Playground
+					</Link>
+					<Link className="[&.active]:font-bold mr-8" to="/composition-root">
+						Composition
 					</Link>
 					<Link className="[&.active]:font-bold" to="/about">
 						About

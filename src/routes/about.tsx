@@ -9,7 +9,7 @@ export const Route = createFileRoute("/about")({
 function RouteComponent() {
 	return (
 		<div className="text-xl flex flex-col items-center justify-center ">
-			<h3 className=" text-4xl font-semibold text-fuchsia-600 mt-20">
+			<h3 className=" text-4xl font-semibold text-fuchsia-900 mt-20">
 				This is about page.
 			</h3>
 			<p>

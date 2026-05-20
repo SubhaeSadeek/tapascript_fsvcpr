@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
 function RouteComponent() {
 	return (
 		<div className="text-2xl flex flex-col items-center justify-center ">
-			<h3 className=" text-4xl font-semibold text-fuchsia-600 mt-20">
+			<h3 className=" text-4xl font-semibold text-fuchsia-300 mt-20">
 				Welcome to Full Stack Engineering
 			</h3>
 			<p>The boiler point is set. The boundaries are drawn</p>

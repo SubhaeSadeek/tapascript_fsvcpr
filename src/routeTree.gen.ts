@@ -9,9 +9,21 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as CompositionRootRouteImport } from './routes/composition-root'
+import { Route as ComponentsPlaygroundRouteImport } from './routes/components-playground'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
+const CompositionRootRoute = CompositionRootRouteImport.update({
+  id: '/composition-root',
+  path: '/composition-root',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComponentsPlaygroundRoute = ComponentsPlaygroundRouteImport.update({
+  id: '/components-playground',
+  path: '/components-playground',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -26,31 +38,58 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/components-playground': typeof ComponentsPlaygroundRoute
+  '/composition-root': typeof CompositionRootRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/components-playground': typeof ComponentsPlaygroundRoute
+  '/composition-root': typeof CompositionRootRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/components-playground': typeof ComponentsPlaygroundRoute
+  '/composition-root': typeof CompositionRootRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about'
+  fullPaths: '/' | '/about' | '/components-playground' | '/composition-root'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about'
-  id: '__root__' | '/' | '/about'
+  to: '/' | '/about' | '/components-playground' | '/composition-root'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/components-playground'
+    | '/composition-root'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  ComponentsPlaygroundRoute: typeof ComponentsPlaygroundRoute
+  CompositionRootRoute: typeof CompositionRootRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/composition-root': {
+      id: '/composition-root'
+      path: '/composition-root'
+      fullPath: '/composition-root'
+      preLoaderRoute: typeof CompositionRootRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/components-playground': {
+      id: '/components-playground'
+      path: '/components-playground'
+      fullPath: '/components-playground'
+      preLoaderRoute: typeof ComponentsPlaygroundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -71,6 +110,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  ComponentsPlaygroundRoute: ComponentsPlaygroundRoute,
+  CompositionRootRoute: CompositionRootRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
